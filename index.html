@@ -41,6 +41,44 @@
   .links .off { opacity:.75; box-shadow:0 0 0 2px #e0d6e4 inset; background:#f6f1f7; }
   .links .off del { text-decoration-color:#d4488f; }
   footer { margin-top:28px; font-size:13px; color:var(--soft); }
+
+  /* ✨ ลูกเล่น */
+  main { position:relative; z-index:1; }
+  .logo { animation:float 5s ease-in-out infinite; cursor:pointer; }
+  @keyframes float { 50% { transform:translateY(-8px) rotate(1deg); } }
+  .rise { opacity:0; animation:rise .7s cubic-bezier(.2,.9,.3,1.3) forwards; }
+  @keyframes rise { from { opacity:0; transform:translateY(24px) scale(.96); } to { opacity:1; transform:none; } }
+  .links .main { position:relative; overflow:hidden; }
+  .links .main::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+    transform:translateX(-120%); animation:shine 3.2s ease-in-out infinite 1.5s; }
+  @keyframes shine { 60%,100% { transform:translateX(120%); } }
+  .links a:active { transform:scale(.97); }
+  #sky { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  #sky span { position:absolute; bottom:-40px; animation:drift linear infinite; opacity:.7; }
+  @keyframes drift { to { transform:translate(var(--dx), -115vh) rotate(var(--r)); } }
+  .spark { position:fixed; pointer-events:none; z-index:9; font-size:16px; animation:pop .8s ease-out forwards; }
+  @keyframes pop { to { transform:translate(var(--x),var(--y)) scale(.3) rotate(180deg); opacity:0; } }
+
+  /* ไพ่ประจำวัน */
+  .daily { margin:0 auto 22px; }
+  .daily h2 { font-size:15px; color:var(--soft); font-weight:500; margin-bottom:10px; letter-spacing:1px; }
+  .tcard { width:170px; height:270px; margin:0 auto; perspective:900px; cursor:pointer; }
+  .tin { position:relative; width:100%; height:100%; transition:transform .9s cubic-bezier(.3,1.4,.5,1); transform-style:preserve-3d; }
+  .tcard.open .tin { transform:rotateY(180deg); }
+  .tcard:not(.open) .tin { animation:wiggle 2.4s ease-in-out infinite; }
+  @keyframes wiggle { 0%,80%,100% { transform:rotate(0); } 85% { transform:rotate(-4deg); } 90% { transform:rotate(4deg); } 95% { transform:rotate(-2deg); } }
+  .face { position:absolute; inset:0; border-radius:18px; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 6px 0 rgba(75,53,87,.12); }
+  .back { background:linear-gradient(150deg,#b48cff,#ff7eb6 55%,#ffb36b); color:#fff; border:4px solid #fff; }
+  .back .m { font-size:54px; }
+  .back small { margin-top:8px; font-size:13px; }
+  .front { transform:rotateY(180deg); background:#fff; border:3px solid #f2c6dd; padding:14px 12px; }
+  .front .n { font-size:13px; color:#d4488f; letter-spacing:2px; }
+  .front .e { font-size:52px; margin:6px 0; }
+  .front .nm { font-weight:700; font-size:18px; }
+  .front .msg { font-size:12.5px; color:var(--soft); margin-top:8px; line-height:1.5; }
+  .again { margin-top:10px; font-size:12px; color:var(--soft); min-height:16px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .rise { opacity:1; } }
 </style>
 </head>
 <body>
@@ -54,6 +92,15 @@
     <p>นาบิชอบฟังเรื่องของคนอื่นแบบไม่ตัดสิน<br>แล้วค่อย ๆ เปิดไพ่ดูไปด้วยกันว่า<br>ตอนนี้พลังงานรอบตัวเธอเป็นยังไง<br>มีมุมไหนที่เธออาจยังไม่ทันมอง</p>
     <p>ไพ่ไม่ได้มาบอกว่าชีวิตเธอถูกกำหนดไว้แล้ว<br><b>คนเลือกทางยังเป็นเธอเสมอ</b><br>นาบิแค่ช่วยให้เธอเห็นทางเลือกชัดขึ้นหน่อย 🌙</p>
     <p>จะเป็นเรื่องเขา เรื่องงาน เรื่องเงิน<br>หรือเรื่องที่ยังไม่รู้จะเริ่มเล่าตรงไหน<br>ทักมาคุยกันที่ IG @nabi.tarot ได้เลยนะ ✨</p>
+  </section>
+
+  <section class="daily rise">
+    <h2>🔮 แตะเปิดไพ่ประจำวันนี้</h2>
+    <div class="tcard" id="tcard"><div class="tin">
+      <div class="face back"><span class="m">🦋</span><small>แตะเพื่อเปิดไพ่</small></div>
+      <div class="face front"><span class="n" id="tn"></span><span class="e" id="te"></span><span class="nm" id="tnm"></span><span class="msg" id="tmsg"></span></div>
+    </div></div>
+    <p class="again" id="again"></p>
   </section>
 
   <nav class="links">
@@ -72,5 +119,64 @@
 
   <footer>made with 🦋 by นาบิ · You can choose your aura.</footer>
 </main>
+<div id="sky"></div>
+<script>
+// ไพ่ประจำวัน (สุ่มวันละใบ ใบเดิมทั้งวัน)
+const CARDS = [
+  ["0","🎒","The Fool","วันนี้เหมาะกับการลองอะไรใหม่ ๆ ใจกล้าไว้ก่อน"],
+  ["I","🪄","The Magician","เธอมีทุกอย่างที่ต้องใช้อยู่ในมือแล้ว"],
+  ["II","🌙","The High Priestess","ลองฟังเสียงในใจตัวเองให้มากขึ้นนะ"],
+  ["III","🌸","The Empress","ดูแลตัวเองดี ๆ สิ่งดีจะค่อย ๆ งอกงาม"],
+  ["IV","👑","The Emperor","วางแผนให้ชัด แล้วเดินตามจังหวะของเธอ"],
+  ["V","📜","The Hierophant","คำแนะนำจากคนที่ไว้ใจจะช่วยได้มาก"],
+  ["VI","💞","The Lovers","วันนี้มีเรื่องให้เลือกด้วยหัวใจ"],
+  ["VII","🏇","The Chariot","ตั้งใจให้มั่น แล้วพุ่งไปข้างหน้าได้เลย"],
+  ["VIII","🦁","Strength","ความอ่อนโยนคือพลังที่แข็งแรงที่สุด"],
+  ["IX","🏮","The Hermit","ให้เวลาอยู่กับตัวเองสักหน่อยก็ดีนะ"],
+  ["X","🎡","Wheel of Fortune","ล้อกำลังหมุน การเปลี่ยนแปลงดี ๆ ใกล้มาแล้ว"],
+  ["XI","⚖️","Justice","ซื่อตรงกับตัวเอง แล้วทุกอย่างจะลงตัว"],
+  ["XII","🙃","The Hanged Man","ลองมองเรื่องเดิมจากมุมใหม่ดูสิ"],
+  ["XIII","🥀","Death","บางอย่างจบลง เพื่อให้สิ่งใหม่ได้เริ่มต้น"],
+  ["XIV","🏺","Temperance","ค่อย ๆ ปรับให้สมดุล ไม่ต้องรีบ"],
+  ["XV","⛓️","The Devil","โซ่ที่ผูกใจเธอไว้ อาจหลวมกว่าที่คิด"],
+  ["XVI","⚡","The Tower","เรื่องที่สั่นคลอน กำลังเปิดทางให้ความจริง"],
+  ["XVII","⭐","The Star","ความหวังยังอยู่ตรงนั้นเสมอ ✨"],
+  ["XVIII","🌕","The Moon","ไม่ต้องเห็นทั้งทาง แค่ก้าวทีละก้าวก็พอ"],
+  ["XIX","☀️","The Sun","วันนี้เป็นวันของเธอ ยิ้มเยอะ ๆ นะ"],
+  ["XX","🎺","Judgement","ถึงเวลาให้โอกาสตัวเองอีกครั้งแล้ว"],
+  ["XXI","🌍","The World","เธอมาไกลมากแล้ว ภูมิใจในตัวเองหน่อยนะ"]
+];
+const d = new Date(), seed = d.getFullYear()*372 + d.getMonth()*31 + d.getDate();
+const c = CARDS[(seed * 9301 + 49297) % 233280 % CARDS.length];
+tn.textContent = "— " + c[0] + " —"; te.textContent = c[1]; tnm.textContent = c[2]; tmsg.textContent = c[3];
+tcard.onclick = e => { if (!tcard.classList.contains("open")) { tcard.classList.add("open"); burst(e.clientX, e.clientY, 18); again.textContent = "พรุ่งนี้มาเปิดใบใหม่กันนะ 🦋"; } };
+
+// ประกายตอนแตะ
+const SP = ["✨","⭐","💖","🦋","🌙","💫"];
+function burst(x, y, n = 8) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span"); s.className = "spark"; s.textContent = SP[i % SP.length];
+    const a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 70;
+    s.style.left = x - 8 + "px"; s.style.top = y - 8 + "px";
+    s.style.setProperty("--x", Math.cos(a) * r + "px"); s.style.setProperty("--y", Math.sin(a) * r + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 850);
+  }
+}
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#tcard")) burst(e.clientX, e.clientY); });
+document.querySelector(".logo").onclick = e => burst(e.clientX, e.clientY, 20);
+
+// ผีเสื้อและดาวลอยเบา ๆ
+const sky = document.getElementById("sky");
+for (let i = 0; i < 14; i++) {
+  const s = document.createElement("span"); s.textContent = ["🦋","✨","⭐","🌙","💫"][i % 5];
+  s.style.left = Math.random() * 100 + "vw"; s.style.fontSize = 12 + Math.random() * 14 + "px";
+  s.style.animationDuration = 14 + Math.random() * 14 + "s"; s.style.animationDelay = -Math.random() * 28 + "s";
+  s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px"); s.style.setProperty("--r", (Math.random() * 60 - 30) + "deg");
+  sky.appendChild(s);
+}
+
+// ปุ่มค่อย ๆ เด้งขึ้นทีละอัน
+document.querySelectorAll(".bio, .links > *").forEach((el, i) => { el.classList.add("rise"); el.style.animationDelay = 0.15 + i * 0.07 + "s"; el.addEventListener("animationend", () => { el.classList.remove("rise"); el.style.animationDelay = ""; }, { once: true }); });
+</script>
 </body>
 </html>
