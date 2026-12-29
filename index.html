@@ -25,7 +25,14 @@
   .bio { margin:18px auto 24px; padding:20px 18px; background:var(--card); border-radius:26px; border:2px dashed var(--line);
     line-height:1.75; font-size:15px; text-align:center; }
   .bio p + p { margin-top:10px; }
-  .bio b { color:#d4488f; }
+  .bio b, .bio a { color:#d4488f; }
+  .bio a { font-weight:700; }
+  .bio .lead { text-wrap:balance; font-weight:700; font-size:16.5px; line-height:1.6; }
+  .bio p + .lead { margin-top:20px; }
+  .pick { list-style:none; margin:12px 0 16px; text-align:left; display:grid; gap:9px; }
+  .pick li { position:relative; padding-left:22px; line-height:1.6; }
+  .pick li::before { content:"✴︎"; position:absolute; left:0; color:#d4488f; }
+  .pick span { display:block; }
   .links { display:flex; flex-direction:column; gap:12px; }
   .links a, .links .off { display:flex; align-items:center; gap:12px; padding:13px 16px; border-radius:22px; text-decoration:none; color:var(--ink);
     background:var(--card); border:2px solid transparent; text-align:left;
@@ -87,11 +94,21 @@
   <p class="tag">.☽༊˚ 𓆩 NABI ♡ TAROT 𓆪</p>
 
   <section class="bio">
-    <p>สวัสดี นาบิเองนะ จาก Nabi Tarot 🦋</p>
-    <p>นาบิเป็น <b>Tarot &amp; Oracle Reader</b><br>เปิดไพ่ให้คนที่มีเรื่องค้างในใจมาตั้งแต่ปี 2021</p>
-    <p>นาบิชอบฟังเรื่องของคนอื่นแบบไม่ตัดสิน<br>แล้วค่อย ๆ เปิดไพ่ดูไปด้วยกันว่า<br>ตอนนี้พลังงานรอบตัวเธอเป็นยังไง<br>มีมุมไหนที่เธออาจยังไม่ทันมอง</p>
-    <p>ไพ่ไม่ได้มาบอกว่าชีวิตเธอถูกกำหนดไว้แล้ว<br><b>คนเลือกทางยังเป็นเธอเสมอ</b><br>นาบิแค่ช่วยให้เธอเห็นทางเลือกชัดขึ้นหน่อย 🌙</p>
-    <p>จะเป็นเรื่องเขา เรื่องงาน เรื่องเงิน<br>หรือเรื่องที่ยังไม่รู้จะเริ่มเล่าตรงไหน<br>ทักมาคุยกันที่ IG @nabi.tarot ได้เลยนะ ✨</p>
+    <p class="lead">🔮 มีคำถามอยู่ในใจ<br>แต่ไม่รู้จะเริ่มหาคำตอบจากตรงไหนดี?</p>
+    <p>เรื่องของเขาที่ทำให้คิดวนซ้ำ ๆ<br>เรื่องงานที่ยังมองไม่เห็นทางไปต่อ<br>หรือแม้แต่เรื่องของตัวเอง… ที่ช่วงนี้รู้สึกเหนื่อยและสับสนเหลือเกิน</p>
+    <p><b>มานั่งเปิดไพ่กับนาบิไหมคะ 🦋</b></p>
+    <p>นาบิเป็น <b>Tarot &amp; Oracle Reader</b> ค่ะ อยากชวนคุณมองเรื่องที่กำลังเกิดขึ้นจากอีกมุมหนึ่ง ค่อย ๆ ทำความเข้าใจความรู้สึกของตัวเอง และค้นหาแนวทางที่เหมาะกับคุณไปด้วยกัน ✨</p>
+    <p class="lead">💌 เลือกดูได้ตามเรื่องที่อยู่ในใจ</p>
+    <ul class="pick">
+      <li>มีคำถามเฉพาะเรื่อง <span>→ <b>เลือกดูแบบพิมพ์รายข้อ</b></span></li>
+      <li>อยากเช็กภาพรวมช่วงนี้ <span>→ <b>Caught Energy</b></span></li>
+      <li>อยากเข้าใจความรักและความสัมพันธ์ <span>→ <b>Miss You, EX / Finding Love / Love&nbsp;Intention</b></span></li>
+      <li>อยากกลับมารู้จักและดูแลใจตัวเอง <span>→ <b>Soul Healing</b></span></li>
+      <li>อยากสำรวจเส้นทางตลอดปี <span>→ <b>Tree of Life</b> หรือ <b>Year Journey</b></span></li>
+    </ul>
+    <p>หากยังไม่แน่ใจว่าควรเลือกแบบไหน หรือยังเรียบเรียงคำถามไม่ถูก ทักมาคุยกับนาบิก่อนได้นะคะ 🍓🧋</p>
+    <p>📩 สอบถามรายละเอียดและจองคิว<br>Instagram: <a href="https://www.instagram.com/nabi.tarot" target="_blank" rel="noopener">@nabi.tarot</a></p>
+    <p>บางครั้งเราอาจไม่ได้ต้องการใครมาตัดสินใจแทน แค่อยากมีพื้นที่ให้ค่อย ๆ มองเห็นทางของตัวเองชัดขึ้น 🌙</p>
   </section>
 
   <section class="daily rise">
@@ -111,8 +128,7 @@
 
     <p class="sec">✦ ติดตามนาบิ ✦</p>
     <a style="--c:#ff7eb6" href="https://www.instagram.com/nabi.tarot" target="_blank" rel="noopener"><span class="ic">📸</span><span class="t">Instagram<span class="s">บ้านหลักของนาบิ · อัปเดตก่อนใคร</span></span><span class="arr">›</span></a>
-    <a style="--c:#5fd0d8" href="https://www.tiktok.com/@cbrinad_" target="_blank" rel="noopener"><span class="ic">🎵</span><span class="t">TikTok<span class="s">คลิปสั้น ดูดวงเพลิน ๆ</span></span><span class="arr">›</span></a>
-    <a style="--c:#ff6b8a" href="https://www.youtube.com/@c.brina.d" target="_blank" rel="noopener"><span class="ic">📺</span><span class="t">YouTube<span class="s">คลิปไพ่ทาโรต์ เล่าทีละใบ</span></span><span class="arr">›</span></a>
+    <a style="--c:#5fd0d8" href="https://www.tiktok.com/@nabi.tarot" target="_blank" rel="noopener"><span class="ic">🎵</span><span class="t">TikTok<span class="s">ไลฟ์เปิดไพ่ · คลิปสั้น ดูดวงเพลิน ๆ</span></span><span class="arr">›</span></a>
     <a style="--c:#6aa8ff" href="https://www.facebook.com/brina.deevi/" target="_blank" rel="noopener"><span class="ic">📘</span><span class="t">Facebook<span class="s">อีกมุมหนึ่งของนาบิ · ชีวิตจริงนอกไพ่</span></span><span class="arr">›</span></a>
     <div class="off"><span class="ic">⚠️</span><span class="t"><del>Facebook (เพจเก่า)</del><span class="s">เพจเดิมถูกแฮก ไม่ใช่นาบิแล้วนะ อย่าหลงทักไปน้า (facebook.com/nabi.7arot)</span></span></div>
   </nav>
